@@ -40,6 +40,7 @@ class StoreMediaRequest extends FormRequest
                 'min:1',
                 Rule::requiredIf(fn () => $isCreate && $this->input('type') === 'Film'),
             ],
+            'thumbnail' => ['nullable', 'image', 'mimes:jpg,jpeg,png,webp', 'max:10240'],
         ];
     }
 
@@ -55,6 +56,9 @@ class StoreMediaRequest extends FormRequest
             'rating.between' => 'Rating harus antara 0 dan 10',
             'episodes.required' => 'Jumlah episode wajib diisi untuk Drama',
             'duration.required' => 'Durasi (menit) wajib diisi untuk Film',
+            'thumbnail.image' => 'Thumbnail harus berupa gambar',
+            'thumbnail.mimes' => 'Thumbnail harus berformat jpg, jpeg, png, atau webp',
+            'thumbnail.max' => 'Ukuran thumbnail maksimal 10 MB',
         ];
     }
 }

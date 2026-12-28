@@ -18,6 +18,7 @@ class Media extends Model
         'rating',
         'episodes',
         'duration',
+        'thumbnail',
     ];
 
     protected $casts = [

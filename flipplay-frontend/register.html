@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+    <title>Daftar - FlipPlay</title>
+</head>
+<body>
+    <header class="site-header">
+        <nav class="nav" aria-label="Navigasi utama">
+            <a class="logo" href="index.html">Flip<span>Play</span></a>
+            <ul class="nav-links">
+                <li><a href="index.html" data-nav="index">Beranda</a></li>
+                <li data-visible="auth"><a href="koleksi.html" data-nav="koleksi">Koleksi Saya</a></li>
+                <li data-visible="creator"><a href="creator.html" data-nav="creator">Creator Studio</a></li>
+            </ul>
+            <div class="nav-actions">
+                <span class="user-chip" id="user-chip" data-visible="auth"></span>
+                <a class="btn btn-ghost btn-sm" href="login.html" data-visible="guest">Masuk</a>
+                <a class="btn btn-primary btn-sm" href="register.html" data-visible="guest">Daftar</a>
+                <button class="btn btn-ghost btn-sm" id="logout-btn" type="button" data-visible="auth">Keluar</button>
+            </div>
+        </nav>
+    </header>
+    <main class="container narrow">
+        <h1 class="page-title">Buat akun</h1>
+        <div id="message"></div>
+        <form id="register-form" class="panel form" novalidate>
+            <div class="field">
+                <label for="name">Nama</label>
+                <input class="input" id="name" name="name" type="text" autocomplete="name" required>
+                <p class="field-error" data-error-for="name"></p>
+            </div>
+            <div class="field">
+                <label for="email">Email</label>
+                <input class="input" id="email" name="email" type="email" autocomplete="email" required>
+                <p class="field-error" data-error-for="email"></p>
+            </div>
+            <div class="field">
+                <label for="password">Password</label>
+                <input class="input" id="password" name="password" type="password" autocomplete="new-password" required>
+                <p class="field-error" data-error-for="password"></p>
+            </div>
+            <div class="field">
+                <label for="password_confirmation">Konfirmasi password</label>
+                <input class="input" id="password_confirmation" name="password_confirmation" type="password" autocomplete="new-password" required>
+                <p class="field-error" data-error-for="password_confirmation"></p>
+            </div>
+            <button class="btn btn-primary btn-block" id="submit-btn" type="submit">Daftar</button>
+            <p class="muted center">Sudah punya akun? <a href="login.html">Masuk</a></p>
+        </form>
+    </main>
+    <footer class="site-footer">FlipPlay &middot; Demo Modul 6 Pemrograman Web</footer>
+    <script type="module" src="js/register.js"></script>
+</body>
+</html>

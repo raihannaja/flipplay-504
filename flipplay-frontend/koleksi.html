@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+    <title>Koleksi Saya - FlipPlay</title>
+</head>
+<body class="guard-pending">
+    <header class="site-header">
+        <nav class="nav" aria-label="Navigasi utama">
+            <a class="logo" href="index.html">Flip<span>Play</span></a>
+            <ul class="nav-links">
+                <li><a href="index.html" data-nav="index">Beranda</a></li>
+                <li data-visible="auth"><a href="koleksi.html" data-nav="koleksi">Koleksi Saya</a></li>
+                <li data-visible="creator"><a href="creator.html" data-nav="creator">Creator Studio</a></li>
+            </ul>
+            <div class="nav-actions">
+                <span class="user-chip" id="user-chip" data-visible="auth"></span>
+                <a class="btn btn-ghost btn-sm" href="login.html" data-visible="guest">Masuk</a>
+                <a class="btn btn-primary btn-sm" href="register.html" data-visible="guest">Daftar</a>
+                <button class="btn btn-ghost btn-sm" id="logout-btn" type="button" data-visible="auth">Keluar</button>
+            </div>
+        </nav>
+    </header>
+    <main class="container">
+        <h1 class="page-title">Koleksi Saya</h1>
+        <div id="message"></div>
+        <section id="grid" class="grid" aria-live="polite"></section>
+    </main>
+    <footer class="site-footer">FlipPlay &middot; Demo Modul 6 Pemrograman Web</footer>
+    <script type="module" src="js/koleksi.js"></script>
+</body>
+</html>

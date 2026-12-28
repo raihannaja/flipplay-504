@@ -18,6 +18,8 @@ class MediaResource extends JsonResource
             'rating' => $this->rating,
             'episodes' => $this->when($this->type === 'Drama', $this->episodes),
             'duration' => $this->when($this->type === 'Film', $this->duration),
+            'thumbnail_path' => $this->thumbnail,
+            'thumbnail_url' => $this->thumbnail ? asset('storage/'.$this->thumbnail) : null,
             'users' => UserResource::collection($this->whenLoaded('users')),
         ];
     }

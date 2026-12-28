@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+    <title>Creator Studio - FlipPlay</title>
+</head>
+<body class="guard-pending">
+    <header class="site-header">
+        <nav class="nav" aria-label="Navigasi utama">
+            <a class="logo" href="index.html">Flip<span>Play</span></a>
+            <ul class="nav-links">
+                <li><a href="index.html" data-nav="index">Beranda</a></li>
+                <li data-visible="auth"><a href="koleksi.html" data-nav="koleksi">Koleksi Saya</a></li>
+                <li data-visible="creator"><a href="creator.html" data-nav="creator">Creator Studio</a></li>
+            </ul>
+            <div class="nav-actions">
+                <span class="user-chip" id="user-chip" data-visible="auth"></span>
+                <a class="btn btn-ghost btn-sm" href="login.html" data-visible="guest">Masuk</a>
+                <a class="btn btn-primary btn-sm" href="register.html" data-visible="guest">Daftar</a>
+                <button class="btn btn-ghost btn-sm" id="logout-btn" type="button" data-visible="auth">Keluar</button>
+            </div>
+        </nav>
+    </header>
+    <main class="container">
+        <h1 class="page-title">Creator Studio</h1>
+        <div id="message"></div>
+
+        <div class="studio">
+            <form id="media-form" class="panel form" novalidate>
+                <h2 id="form-title">Tambah konten baru</h2>
+                <div id="form-message"></div>
+
+                <div class="field">
+                    <label for="title">Judul</label>
+                    <input class="input" id="title" name="title" type="text" maxlength="255">
+                    <p class="field-error" data-error-for="title"></p>
+                </div>
+                <div class="field">
+                    <label for="type">Tipe</label>
+                    <select class="input" id="type" name="type">
+                        <option value="Drama">Drama</option>
+                        <option value="Film">Film</option>
+                    </select>
+                    <p class="field-error" data-error-for="type"></p>
+                </div>
+                <div class="field">
+                    <label for="genre">Genre</label>
+                    <input class="input" id="genre" name="genre" type="text" maxlength="100">
+                    <p class="field-error" data-error-for="genre"></p>
+                </div>
+                <div class="two-col">
+                    <div class="field">
+                        <label for="year">Tahun</label>
+                        <input class="input" id="year" name="year" type="number" min="1900" max="2100">
+                        <p class="field-error" data-error-for="year"></p>
+                    </div>
+                    <div class="field">
+                        <label for="rating">Rating (0-10)</label>
+                        <input class="input" id="rating" name="rating" type="number" step="0.1" min="0" max="10">
+                        <p class="field-error" data-error-for="rating"></p>
+                    </div>
+                </div>
+                <div class="field" id="episodes-box">
+                    <label for="episodes">Jumlah episode</label>
+                    <input class="input" id="episodes" name="episodes" type="number" min="1">
+                    <p class="field-error" data-error-for="episodes"></p>
+                </div>
+                <div class="field" id="duration-box" hidden>
+                    <label for="duration">Durasi (menit)</label>
+                    <input class="input" id="duration" name="duration" type="number" min="1">
+                    <p class="field-error" data-error-for="duration"></p>
+                </div>
+                <div class="field">
+                    <label for="thumbnail">Thumbnail (jpg, jpeg, png, webp, maks 10 MB)</label>
+                    <input class="input" id="thumbnail" name="thumbnail" type="file" accept="image/jpeg,image/png,image/webp">
+                    <p class="field-error" data-error-for="thumbnail"></p>
+                    <div id="preview"></div>
+                </div>
+
+                <button class="btn btn-primary btn-block" id="submit-btn" type="submit">Simpan konten</button>
+                <button class="btn btn-ghost btn-block" id="cancel-btn" type="button" hidden>Batal ubah</button>
+                <div id="upload-result"></div>
+            </form>
+
+            <section>
+                <h2>Konten saya</h2>
+                <div id="list" class="list" aria-live="polite"></div>
+                <div id="pagination" class="pagination"></div>
+            </section>
+        </div>
+    </main>
+    <footer class="site-footer">FlipPlay &middot; Demo Modul 6 Pemrograman Web</footer>
+    <script type="module" src="js/creator.js"></script>
+</body>
+</html>

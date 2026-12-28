@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+    <title>FlipPlay - Nonton Kuy</title>
+</head>
+
+<body>
+    <header class="site-header">
+        <nav class="nav" aria-label="Navigasi utama">
+            <a class="logo" href="index.html">Flip<span>Play</span></a>
+            <ul class="nav-links">
+                <li><a href="index.html" data-nav="index">Beranda</a></li>
+                <li data-visible="auth"><a href="koleksi.html" data-nav="koleksi">Koleksi Saya</a></li>
+                <li data-visible="creator"><a href="creator.html" data-nav="creator">Creator Studio</a></li>
+            </ul>
+            <div class="nav-actions">
+                <span class="user-chip" id="user-chip" data-visible="auth"></span>
+                <a class="btn btn-ghost btn-sm" href="login.html" data-visible="guest">Masuk</a>
+                <a class="btn btn-primary btn-sm" href="register.html" data-visible="guest">Daftar</a>
+                <button class="btn btn-ghost btn-sm" id="logout-btn" type="button" data-visible="auth">Keluar</button>
+            </div>
+        </nav>
+    </header>
+    <main class="container">
+        <section class="hero">
+            <p class="eyebrow">Tonton dan simpan favoritmu</p>
+            <h1>Semua hiburan dalam satu tempat di <span>FlipPlay.</span></h1>
+            <p class="muted">Katalog drama dan film langsung dari FlipPlay REST API.</p>
+        </section>
+
+        <div id="message"></div>
+
+        <section class="toolbar" aria-label="Pencarian katalog">
+            <input id="search" class="input" type="search" placeholder="Cari judul..." aria-label="Cari judul">
+            <select id="type" class="input" aria-label="Filter tipe">
+                <option value="">Semua tipe</option>
+                <option value="Drama">Drama</option>
+                <option value="Film">Film</option>
+            </select>
+        </section>
+
+        <section id="grid" class="grid" aria-live="polite"></section>
+        <div id="pagination" class="pagination"></div>
+    </main>
+    <footer class="site-footer">FlipPlay &middot; Demo Modul 6 Pemrograman Web</footer>
+    <script type="module" src="js/home.js"></script>
+</body>
+
+</html>
